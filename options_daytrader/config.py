@@ -40,7 +40,7 @@ TRADE_THRESHOLD_SCORE = 35   # ≥35 (bull) or ≤-35 (bear)
 # ─────────────────────────────────────────────────────────────
 # Options contract selection
 # ─────────────────────────────────────────────────────────────
-DELTA_MIN = 0.30
+DELTA_MIN = 0.15  # cheap penny lottery allowed, live chain required
 DELTA_MAX = 0.45
 
 MIN_OI       = 500
@@ -48,7 +48,7 @@ MIN_VOLUME   = 100
 MAX_SPREAD_PCT = 0.15   # (ask-bid)/mid <= 15%
 
 # Expiry policy: 0DTE for ETFs, nearest weekly (Friday) for others
-ETF_EXPIRY_MODE   = "0DTE"        # 0DTE | NEAREST | NEXT_FRIDAY
+ETF_EXPIRY_MODE   = "NEXT_FRIDAY"  # no 0DTE lottery (Dec 18 rule)
 OTHER_EXPIRY_MODE = "NEXT_FRIDAY"
 
 # Risk/reward from underlying ATR

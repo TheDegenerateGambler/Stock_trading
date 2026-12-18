@@ -23,7 +23,7 @@ import os
 # ─────────────────────────────────────────────────────────────
 BUDGET_USD          = 110      # target contract cost cap
 MAX_CONTRACT_COST   = 150      # allow small overshoot
-CAD_TO_USD_RATE     = 0.72     # for display only
+CAD_TO_USD_RATE     = 0.6916    # Dec 18 2026 (USD/CAD 1.446); refresh live
 
 # ─────────────────────────────────────────────────────────────
 # Direction — scan both by default

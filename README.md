@@ -35,3 +35,11 @@ Most of this repository is licensed under the **MIT License** - see
 **Exception:** [`TradingView-indicators/`](TradingView-indicators/) is licensed
 separately under **CC BY-NC-SA 4.0** (it is a rewrite drawing on LuxAlgo and
 Elder's work). See [`TradingView-indicators/LICENSE`](TradingView-indicators/LICENSE).
+
+
+## Monday scan workflow (Dec 18, 2026 lessons)
+1. Premarket scanner for catalysts only; gap >5% is move-already-happened flag, not buy signal.
+2. Options daytrader/swing for chain candidates; delayed data never names strike. Verify live bid/ask on broker screen before limit order. Last trade is not bid.
+3. Apply `options_daytrader/trade_rules.py`: no name up >30% in month, no earnings with optimistic expectations, half size max, NBDB fee $0.95/contract min $6.25, USD/CAD live, IV-crush dip + breadth confirm preferred.
+4. Wheel scanner for NIO covered call only on pullback; check live chain, assignment fee $9.95.
+Alpha Vantage free budget 25/day shared across tools; budget file in premarket_scanner/output/av_budget.json, do not burn on repeated scans.

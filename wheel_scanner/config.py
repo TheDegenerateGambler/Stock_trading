@@ -25,9 +25,10 @@ This scanner ranks Canadian TSX stocks under $10 CAD that:
 # Broker fee model  (National Bank Direct Brokerage)
 # ---------------------------------------------------------------------------
 STOCK_COMMISSION = 0.0            # NBDB: free stock trades (CAD & US)
-OPTION_COMMISSION_PER_CONTRACT = 6.95       # CAD options (TSX / MX)
-OPTION_COMMISSION_PER_CONTRACT_USD = 1.25   # US options (approx, verify)
-OPTION_MAX_FLAT_CONTRACTS = 6     # flat pricing up to 6 contracts, verify beyond
+OPTION_COMMISSION_PER_CONTRACT = 0.95       # NBDB Dec 2026: $0.95/contract
+OPTION_COMMISSION_PER_CONTRACT_USD = 0.95   # NBDB, minimum $6.25/trade (see trade_rules)
+OPTION_MINIMUM_PER_TRADE = 6.25
+OPTION_ASSIGNMENT_FEE = 9.95
 
 # Approx CAD:USD FX conversion cost NBDB charges on FX conversions.
 # Not applied per-trade in the scanner (informational), just shown in reports.
@@ -35,7 +36,7 @@ FX_SPREAD_ESTIMATE = 0.015        # ~1.5% each way
 
 # Rough CAD per 1 USD, used only to convert USD prices/premiums into CAD-equivalent
 # for the affordability filter and reporting. Override at CLI with --usd-cad.
-DEFAULT_USD_CAD = 1.36
+DEFAULT_USD_CAD = 1.446  # Dec 18 2026 reference only; override --usd-cad live Monday
 
 # ---------------------------------------------------------------------------
 # Account settings

@@ -90,7 +90,7 @@ def _get_contracts_cboe(ticker: str, direction: str) -> List[Dict]:
             bid = float(o.get("bid", 0) or 0)
             ask = float(o.get("ask", 0) or 0)
             last = float(o.get("last_trade_price", 0) or 0)
-            mid = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else (last or 0.0)
+            mid = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else 0.0  # last trade is not bid
             if mid <= 0:
                 continue
             spread_pct = ((ask - bid) / mid) if (mid > 0 and ask > bid) else 1.0
@@ -179,7 +179,7 @@ def _get_contracts_yf(ticker: str, spot: float, direction: str) -> List[Dict]:
                 bid = float(row.get("bid", 0) or 0)
                 ask = float(row.get("ask", 0) or 0)
                 last = float(row.get("lastPrice", 0) or 0)
-                mid = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else (last or 0.0)
+                mid = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else 0.0  # last trade is not bid
                 if mid <= 0:
                     continue
                 strike = float(row.get("strike", 0))

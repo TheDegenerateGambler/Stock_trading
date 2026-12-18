@@ -165,7 +165,7 @@ def get_contracts(ticker: str, spot: float, direction: str,
             vol    = int(row.get("volume", 0) or 0)
             oi     = int(row.get("openInterest", 0) or 0)
             iv     = float(row.get("impliedVolatility", 0) or 0)
-            mid    = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else (last or 0.0)
+            mid    = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else 0.0  # last trade is not bid: reject
             spread_pct = ((ask - bid) / mid) if (mid > 0 and ask > bid) else 1.0
 
             # Delta: yfinance chains rarely include greeks; compute via BS

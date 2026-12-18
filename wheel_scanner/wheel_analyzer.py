@@ -27,6 +27,7 @@ from config import (
     MIN_OPEN_INTEREST,
     OPTION_COMMISSION_PER_CONTRACT,
     OPTION_COMMISSION_PER_CONTRACT_USD,
+    OPTION_MINIMUM_PER_TRADE,
     PUT_STRIKE_OTM_MAX_PCT,
     PUT_STRIKE_OTM_MIN_PCT,
     WEEKLY_MIN_DTE,
@@ -103,7 +104,7 @@ def find_best_put_for_expiration(
 
     currency = (snapshot.currency or "CAD").upper()
     is_usd = currency == "USD"
-    commission = OPTION_COMMISSION_PER_CONTRACT_USD if is_usd else OPTION_COMMISSION_PER_CONTRACT
+    commission = max(OPTION_MINIMUM_PER_TRADE, OPTION_COMMISSION_PER_CONTRACT_USD if is_usd else OPTION_COMMISSION_PER_CONTRACT)  # NBDB min $6.25
 
     # Budget is in CAD; convert to native currency to bound the strike
     budget_native = (budget / usd_cad) if is_usd else budget

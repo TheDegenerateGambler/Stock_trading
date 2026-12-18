@@ -35,6 +35,7 @@ from config import (
     MIN_OPEN_INTEREST,
     OPTION_COMMISSION_PER_CONTRACT,
     OPTION_COMMISSION_PER_CONTRACT_USD,
+    OPTION_MINIMUM_PER_TRADE,
     WEEKLY_MAX_BID_ASK_SPREAD_PCT,
     WEEKLY_MAX_DTE,
     WEEKLY_MIN_BID,
@@ -116,7 +117,7 @@ def find_best_call_for_expiration(
 
     currency = (snapshot.currency or "CAD").upper()
     is_usd = currency == "USD"
-    commission = OPTION_COMMISSION_PER_CONTRACT_USD if is_usd else OPTION_COMMISSION_PER_CONTRACT
+    commission = max(OPTION_MINIMUM_PER_TRADE, OPTION_COMMISSION_PER_CONTRACT_USD if is_usd else OPTION_COMMISSION_PER_CONTRACT)  # NBDB min $6.25
     fx = usd_cad if is_usd else 1.0
 
     # OTM window above current price
